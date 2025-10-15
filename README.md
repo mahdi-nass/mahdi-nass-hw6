@@ -4,23 +4,20 @@ A web application that scrapes events from the Harvard Career Center website and
 
 ## Features
 
-- **Automated Scraping**: Scrapes events from https://careerservices.fas.harvard.edu/events/
-- **Modern UI**: Beautiful, responsive web interface built with Bootstrap 5
-- **Real-time Updates**: Refresh events with a single click
-- **Event Details**: View comprehensive information for each event including date, time, and location
-- **Auto-refresh**: Background updates every hour to keep events current
-- **API Endpoints**: JSON API for programmatic access to event data
+- **Real-time scraping** of Harvard Career Center events
+- **Keyword filtering** to find relevant events
+- **History tracking** to identify new events
+- **Interactive mode** for exploring events
+- **Clean terminal interface** with emojis and formatting
+- **No web dependencies** - pure command-line tool
 
-## Screenshots
+## Quick Start
 
-The application displays events in an organized card layout with:
-- Event titles and descriptions
-- Date and time information
-- Location details (Virtual/Physical)
-- Direct links to original event pages
-- Responsive design that works on all devices
+### Prerequisites
+- Python 3.7 or higher
+- pip (Python package installer)
 
-## Installation
+### Installation & Usage
 
 1. **Clone or download the project files**
 
@@ -29,120 +26,84 @@ The application displays events in an organized card layout with:
    pip install -r requirements.txt
    ```
 
-3. **Run the application**:
+3. **Run the CLI tool**:
    ```bash
-   python api/index.py
+   python cli_events.py
    ```
 
-4. **Open your browser** and navigate to:
-   ```
-   http://localhost:5000
+4. **Or use with options**:
+   ```bash
+   python cli_events.py --keywords "consulting,internship"
+   python cli_events.py --interactive
+   python cli_events.py --new-only --details
    ```
 
 ## Project Structure
 
 ```
-harvard-events-scraper/
-├── api/
-│   └── index.py          # Vercel-compatible Flask application
-├── scraper.py            # Event scraping logic (NO sample data)
-├── requirements.txt      # Python dependencies
-├── vercel.json          # Vercel deployment configuration
-├── README.md            # This file
-├── PROJECT_STRUCTURE.md  # Detailed project documentation
-├── .gitignore           # Git ignore rules
-└── templates/           # HTML templates
-    ├── index.html       # Main events listing page
-    └── event_detail.html # Individual event details
+harvard-events-cli/
+├── cli_events.py        # Main CLI application
+├── scraper.py           # Event scraping logic
+├── requirements.txt     # Python dependencies
+├── events_history.json  # Event history (auto-generated)
+├── README.md           # This file
+├── PROJECT_STRUCTURE.md # Detailed project documentation
+└── .gitignore          # Git ignore rules
 ```
 
+
+## How It Works
+
+### CLI Tool (`cli_events.py`)
+- Command-line interface with argument parsing
+- Interactive mode for exploring events
+- Keyword filtering and history tracking
+- Clean terminal output with emojis and formatting
 
 ### Web Scraper (`scraper.py`)
 - Uses `requests` and `BeautifulSoup` to parse the Harvard Career Center events page
 - Extracts event titles, dates, times, locations, and URLs
 - Handles multiple pages of events
-- No persistent storage (serverless-compatible)
+- Reusable scraping logic for different interfaces
 
-### Vercel Flask App (`api/index.py`)
-- Serverless Flask application optimized for Vercel deployment
-- Scrapes fresh events on each request (no caching)
-- Provides REST API endpoints (`/api/events`, `/api/refresh`)
-- Responsive Bootstrap UI with event cards
-- No background processes (stateless) to reduce load on Harvard's servers
+## CLI Commands
 
-### Frontend Templates
-- Modern, responsive design using Bootstrap 5
-- Font Awesome icons for visual appeal
-- Interactive features like refresh buttons and alerts
-
-## API Endpoints
-
-- `GET /` - Main web interface
-- `GET /api/events` - JSON API returning all events
-- `GET /api/refresh` - Trigger manual refresh of events
-- `GET /event/<id>` - Individual event detail page
+- `python cli_events.py` - Show all current events
+- `python cli_events.py -k "keywords"` - Filter by keywords
+- `python cli_events.py -i` - Interactive mode
+- `python cli_events.py -d` - Show detailed information
 
 ## Configuration
 
-The scraper can be configured by modifying these variables in `scraper.py`:
-- `max_pages`: Number of pages to scrape (default: 3)
-- Update frequency can be changed in `app.py` (default: 1 hour)
+The CLI tool can be configured by modifying these variables:
+- `max_pages` in scraper calls: Number of pages to scrape (default: 2)
+- `history_file`: Location of event history file (default: events_history.json)
 
 ## Dependencies
 
-- **Flask**: Web framework for the application
 - **requests**: HTTP library for web scraping
 - **beautifulsoup4**: HTML parsing library
-- **lxml**: XML/HTML parser (faster than default)
+- **argparse**: Command-line argument parsing (built-in)
 
-## Usage Examples
+## Examples
 
-### Running the Scraper Standalone
-```python
-from scraper import HarvardEventsScraper
-
-scraper = HarvardEventsScraper()
-events = scraper.scrape_events(max_pages=5)
-print(f"Found {len(events)} events")
-```
-
-### Accessing the API
 ```bash
-# Get all events as JSON
-curl http://localhost:5000/api/events
+# Show all events
+python cli_events.py
 
-# Refresh events
-curl http://localhost:5000/api/refresh
+# Filter for consulting events
+python cli_events.py -k "consulting"
+
+# Show only new events with details
+python cli_events.py -n -d
+
+# Interactive mode
+python cli_events.py -i
 ```
 
-## Error Handling
+## License
 
-The application includes robust error handling:
-- Network timeouts and connection errors
-- HTML parsing errors
-- Missing event information
-- Background update failures
-
-## Performance Considerations
-
-- Events are cached in `events.json` to reduce server load
-- Background updates prevent blocking the main application
-- Efficient HTML parsing with targeted selectors
-- Responsive design minimizes data transfer
-
-## Future Enhancements
-
-Potential improvements could include:
-- Event filtering by category or date
-- Email notifications for new events
-- Calendar integration (iCal export)
-- Search functionality
-- Event favorites/bookmarking
-- Database storage instead of JSON files
-
-## Legal Notice
-
-This scraper is for educational purposes. Please respect Harvard's robots.txt and terms of service. The scraper includes appropriate delays and user-agent headers to be respectful of the source website.
+This project is for educational purposes. Please respect Harvard's website terms of service and don't overload their servers with requests.
 
 ## Troubleshooting
 
