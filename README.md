@@ -31,49 +31,49 @@ The application displays events in an organized card layout with:
 
 3. **Run the application**:
    ```bash
-   python app.py
+   python api/index.py
    ```
 
 4. **Open your browser** and navigate to:
    ```
-   http://localhost:8080
+   http://localhost:5000
    ```
 
 ## Project Structure
 
 ```
 harvard-events-scraper/
-├── app.py                 # Flask web application
+├── api/
+│   └── index.py          # Vercel-compatible Flask application
 ├── scraper.py            # Event scraping logic (NO sample data)
 ├── requirements.txt      # Python dependencies
+├── vercel.json          # Vercel deployment configuration
 ├── README.md            # This file
 ├── PROJECT_STRUCTURE.md  # Detailed project documentation
 ├── .gitignore           # Git ignore rules
-├── templates/           # HTML templates
-│   ├── index.html       # Main events listing page
-│   └── event_detail.html # Individual event details
-└── events.json          # Cached events data (auto-generated)
+└── templates/           # HTML templates
+    ├── index.html       # Main events listing page
+    └── event_detail.html # Individual event details
 ```
 
-## How It Works
 
 ### Web Scraper (`scraper.py`)
 - Uses `requests` and `BeautifulSoup` to parse the Harvard Career Center events page
 - Extracts event titles, dates, times, locations, and URLs
 - Handles multiple pages of events
-- Saves data to JSON for caching
+- No persistent storage (serverless-compatible)
 
-### Web Application (`app.py`)
-- Flask-based web server
-- Serves scraped events through web interface and API
-- Background thread for automatic updates
-- Caches events to reduce load on Harvard's servers
+### Vercel Flask App (`api/index.py`)
+- Serverless Flask application optimized for Vercel deployment
+- Scrapes fresh events on each request (no caching)
+- Provides REST API endpoints (`/api/events`, `/api/refresh`)
+- Responsive Bootstrap UI with event cards
+- No background processes (stateless) to reduce load on Harvard's servers
 
 ### Frontend Templates
 - Modern, responsive design using Bootstrap 5
 - Font Awesome icons for visual appeal
 - Interactive features like refresh buttons and alerts
-- Mobile-friendly layout
 
 ## API Endpoints
 
