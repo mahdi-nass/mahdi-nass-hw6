@@ -1,15 +1,16 @@
-# Harvard Career Center Events Scraper
+# Harvard Events Data Exporter
 
-A web application that scrapes events from the Harvard Career Center website and displays them in a beautiful, modern interface.
+A web-based data export tool that scrapes Harvard Career Center events and allows users to filter and export data to CSV, Excel, JSON, or TSV formats with advanced analytics.
 
 ## Features
 
-- **Real-time scraping** of Harvard Career Center events
-- **Keyword filtering** to find relevant events
-- **History tracking** to identify new events
-- **Interactive mode** for exploring events
-- **Clean terminal interface** with emojis and formatting
-- **No web dependencies** - pure command-line tool
+- **Web-based interface** with intuitive filtering controls
+- **Multiple export formats** - CSV, Excel, JSON, TSV
+- **Advanced filtering** by event type, time of day, virtual/in-person
+- **Real-time preview** of filtered data before export
+- **Analytics dashboard** with event statistics and breakdowns
+- **Automatic categorization** of events by type and timing
+- **Professional data export** with comprehensive metadata
 
 ## Quick Start
 
@@ -26,29 +27,34 @@ A web application that scrapes events from the Harvard Career Center website and
    pip install -r requirements.txt
    ```
 
-3. **Run the CLI tool**:
+3. **Run the web application**:
    ```bash
-   python cli_events.py
+   python export_webapp.py
    ```
 
-4. **Or use with options**:
-   ```bash
-   python cli_events.py --keywords "consulting,internship"
-   python cli_events.py --interactive
-   python cli_events.py --new-only --details
+4. **Open your browser** and navigate to:
    ```
+   http://localhost:8080
+   ```
+
+5. **Use the interface to**:
+   - Select filters (event types, time of day, virtual only)
+   - Preview filtered events and analytics
+   - Export to your preferred format
 
 ## Project Structure
 
 ```
-harvard-events-cli/
-├── cli_events.py        # Main CLI application
-├── scraper.py           # Event scraping logic
-├── requirements.txt     # Python dependencies
-├── events_history.json  # Event history (auto-generated)
-├── README.md           # This file
+harvard-events-exporter/
+├── export_webapp.py     # Main web application
+├── events_exporter.py   # Data export engine with analytics
+├── scraper.py          # Event scraping logic
+├── requirements.txt    # Python dependencies
+├── templates/          # HTML templates
+│   └── export_form.html # Main export interface
+├── README.md          # This file
 ├── PROJECT_STRUCTURE.md # Detailed project documentation
-└── .gitignore          # Git ignore rules
+└── .gitignore         # Git ignore rules
 ```
 
 
